@@ -1,0 +1,6 @@
+﻿namespace Guna
+{
+    class UI
+    {
+    }
+}

@@ -1,0 +1,244 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="GESTION_STOCKModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <EntityContainer Name="dbStockContext" annotation:LazyLoadingEnabled="true">
+    <EntitySet Name="categories" EntityType="GESTION_STOCKModel.categorie" />
+    <EntitySet Name="Clients" EntityType="GESTION_STOCKModel.Client" />
+    <EntitySet Name="commandes" EntityType="GESTION_STOCKModel.commande" />
+    <EntitySet Name="detail_stock" EntityType="GESTION_STOCKModel.detail_stock" />
+    <EntitySet Name="Details_commande" EntityType="GESTION_STOCKModel.Details_commande" />
+    <EntitySet Name="fournisseurs" EntityType="GESTION_STOCKModel.fournisseur" />
+    <EntitySet Name="produits" EntityType="GESTION_STOCKModel.produit" />
+    <EntitySet Name="stocks" EntityType="GESTION_STOCKModel.stock" />
+    <EntitySet Name="utlisateurs" EntityType="GESTION_STOCKModel.utlisateur" />
+    <AssociationSet Name="FK_produit_categorie" Association="GESTION_STOCKModel.FK_produit_categorie">
+      <End Role="categorie" EntitySet="categories" />
+      <End Role="produit" EntitySet="produits" />
+    </AssociationSet>
+    <AssociationSet Name="FK_commande_Client" Association="GESTION_STOCKModel.FK_commande_Client">
+      <End Role="Client" EntitySet="Clients" />
+      <End Role="commande" EntitySet="commandes" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Details_commande_commande" Association="GESTION_STOCKModel.FK_Details_commande_commande">
+      <End Role="commande" EntitySet="commandes" />
+      <End Role="Details_commande" EntitySet="Details_commande" />
+    </AssociationSet>
+    <AssociationSet Name="FK__detail_st__id_pr__74AE54BC" Association="GESTION_STOCKModel.FK__detail_st__id_pr__74AE54BC">
+      <End Role="produit" EntitySet="produits" />
+      <End Role="detail_stock" EntitySet="detail_stock" />
+    </AssociationSet>
+    <AssociationSet Name="FK__detail_st__id_st__75A278F5" Association="GESTION_STOCKModel.FK__detail_st__id_st__75A278F5">
+      <End Role="stock" EntitySet="stocks" />
+      <End Role="detail_stock" EntitySet="detail_stock" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Details_commande_produit" Association="GESTION_STOCKModel.FK_Details_commande_produit">
+      <End Role="produit" EntitySet="produits" />
+      <End Role="Details_commande" EntitySet="Details_commande" />
+    </AssociationSet>
+    <AssociationSet Name="FK__stock__id_fourni__73BA3083" Association="GESTION_STOCKModel.FK__stock__id_fourni__73BA3083">
+      <End Role="fournisseur" EntitySet="fournisseurs" />
+      <End Role="stock" EntitySet="stocks" />
+    </AssociationSet>
+  </EntityContainer>
+  <EntityType Name="categorie">
+    <Key>
+      <PropertyRef Name="id_categorie" />
+    </Key>
+    <Property Name="id_categorie" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="nom_categorie" Type="String" Nullable="false" MaxLength="250" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="produits" Relationship="GESTION_STOCKModel.FK_produit_categorie" FromRole="categorie" ToRole="produit" />
+  </EntityType>
+  <EntityType Name="Client">
+    <Key>
+      <PropertyRef Name="id_client" />
+    </Key>
+    <Property Name="id_client" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="nom_client" Type="String" Nullable="false" MaxLength="250" FixedLength="false" Unicode="true" />
+    <Property Name="prenom_client" Type="String" Nullable="false" MaxLength="250" FixedLength="false" Unicode="true" />
+    <Property Name="adresse_client" Type="String" Nullable="false" MaxLength="250" FixedLength="false" Unicode="true" />
+    <Property Name="telephone_client" Type="String" Nullable="false" MaxLength="250" FixedLength="false" Unicode="true" />
+    <Property Name="pays_client" Type="String" Nullable="false" MaxLength="250" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="commandes" Relationship="GESTION_STOCKModel.FK_commande_Client" FromRole="Client" ToRole="commande" />
+  </EntityType>
+  <EntityType Name="commande">
+    <Key>
+      <PropertyRef Name="id_commande" />
+    </Key>
+    <Property Name="id_commande" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="date_commande" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="id_client" Type="Int32" Nullable="false" />
+    <Property Name="total_ht" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+    <Property Name="tva" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+    <Property Name="total_ttc" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="Client" Relationship="GESTION_STOCKModel.FK_commande_Client" FromRole="commande" ToRole="Client" />
+    <NavigationProperty Name="Details_commande" Relationship="GESTION_STOCKModel.FK_Details_commande_commande" FromRole="commande" ToRole="Details_commande" />
+  </EntityType>
+  <EntityType Name="detail_stock">
+    <Key>
+      <PropertyRef Name="id_detail_stock" />
+    </Key>
+    <Property Name="id_detail_stock" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="id_stock" Type="Int32" Nullable="false" />
+    <Property Name="id_produit" Type="Int32" Nullable="false" />
+    <Property Name="nom_produit" Type="String" Nullable="false" MaxLength="250" FixedLength="false" Unicode="true" />
+    <Property Name="quantite" Type="Double" Nullable="false" />
+    <Property Name="prix" Type="String" Nullable="false" MaxLength="250" FixedLength="false" Unicode="true" />
+    <Property Name="total" Type="String" Nullable="false" MaxLength="250" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="produit" Relationship="GESTION_STOCKModel.FK__detail_st__id_pr__74AE54BC" FromRole="detail_stock" ToRole="produit" />
+    <NavigationProperty Name="stock" Relationship="GESTION_STOCKModel.FK__detail_st__id_st__75A278F5" FromRole="detail_stock" ToRole="stock" />
+  </EntityType>
+  <EntityType Name="Details_commande">
+    <Key>
+      <PropertyRef Name="id_detail" />
+    </Key>
+    <Property Name="id_detail" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="id_commande" Type="Int32" Nullable="false" />
+    <Property Name="id_produit" Type="Int32" Nullable="false" />
+    <Property Name="nom_produit" Type="String" Nullable="false" MaxLength="250" FixedLength="false" Unicode="true" />
+    <Property Name="quantite" Type="Int32" Nullable="false" />
+    <Property Name="prix" Type="String" Nullable="false" MaxLength="250" FixedLength="false" Unicode="true" />
+    <Property Name="remise" Type="String" Nullable="false" MaxLength="250" FixedLength="false" Unicode="true" />
+    <Property Name="total" Type="String" Nullable="false" MaxLength="250" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="commande" Relationship="GESTION_STOCKModel.FK_Details_commande_commande" FromRole="Details_commande" ToRole="commande" />
+    <NavigationProperty Name="produit" Relationship="GESTION_STOCKModel.FK_Details_commande_produit" FromRole="Details_commande" ToRole="produit" />
+  </EntityType>
+  <EntityType Name="fournisseur">
+    <Key>
+      <PropertyRef Name="id_fournisseur" />
+    </Key>
+    <Property Name="id_fournisseur" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="nom_fournisseur" Type="String" Nullable="false" MaxLength="250" FixedLength="false" Unicode="true" />
+    <Property Name="contact_fournisseur" Type="String" Nullable="false" MaxLength="250" FixedLength="false" Unicode="true" />
+    <Property Name="adresse_fournisseur" Type="String" Nullable="false" MaxLength="250" FixedLength="false" Unicode="true" />
+    <Property Name="email" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+    <NavigationProperty Name="stocks" Relationship="GESTION_STOCKModel.FK__stock__id_fourni__73BA3083" FromRole="fournisseur" ToRole="stock" />
+  </EntityType>
+  <EntityType Name="produit">
+    <Key>
+      <PropertyRef Name="id_produit" />
+    </Key>
+    <Property Name="id_produit" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="nom_produit" Type="String" Nullable="false" MaxLength="250" FixedLength="false" Unicode="true" />
+    <Property Name="quantite_produit" Type="Int32" Nullable="false" />
+    <Property Name="prix_produit" Type="String" Nullable="false" MaxLength="250" FixedLength="false" Unicode="true" />
+    <Property Name="alerte_produit" Type="Int32" Nullable="false" />
+    <Property Name="id_categorie" Type="Int32" Nullable="false" />
+    <NavigationProperty Name="categorie" Relationship="GESTION_STOCKModel.FK_produit_categorie" FromRole="produit" ToRole="categorie" />
+    <NavigationProperty Name="detail_stock" Relationship="GESTION_STOCKModel.FK__detail_st__id_pr__74AE54BC" FromRole="produit" ToRole="detail_stock" />
+    <NavigationProperty Name="Details_commande" Relationship="GESTION_STOCKModel.FK_Details_commande_produit" FromRole="produit" ToRole="Details_commande" />
+  </EntityType>
+  <EntityType Name="stock">
+    <Key>
+      <PropertyRef Name="id_stock" />
+    </Key>
+    <Property Name="id_stock" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="id_fournisseur" Type="Int32" Nullable="false" />
+    <Property Name="date_stock" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="total_ht" Type="String" Nullable="false" MaxLength="250" FixedLength="false" Unicode="true" />
+    <Property Name="tva" Type="String" Nullable="false" MaxLength="250" FixedLength="false" Unicode="true" />
+    <Property Name="total_ttc" Type="String" Nullable="false" MaxLength="250" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="detail_stock" Relationship="GESTION_STOCKModel.FK__detail_st__id_st__75A278F5" FromRole="stock" ToRole="detail_stock" />
+    <NavigationProperty Name="fournisseur" Relationship="GESTION_STOCKModel.FK__stock__id_fourni__73BA3083" FromRole="stock" ToRole="fournisseur" />
+  </EntityType>
+  <EntityType Name="utlisateur">
+    <Key>
+      <PropertyRef Name="nom_utilisateur" />
+    </Key>
+    <Property Name="nom_utilisateur" Type="String" Nullable="false" MaxLength="250" FixedLength="false" Unicode="true" />
+    <Property Name="mot_de_passe" Type="String" Nullable="false" MaxLength="250" FixedLength="false" Unicode="true" />
+    <Property Name="adrres_utilisateur" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+    <Property Name="telephone_utilisateur" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+    <Property Name="type_utilisateur" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+  </EntityType>
+  <Association Name="FK_produit_categorie">
+    <End Type="GESTION_STOCKModel.categorie" Role="categorie" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Type="GESTION_STOCKModel.produit" Role="produit" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="categorie">
+        <PropertyRef Name="id_categorie" />
+      </Principal>
+      <Dependent Role="produit">
+        <PropertyRef Name="id_categorie" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_commande_Client">
+    <End Type="GESTION_STOCKModel.Client" Role="Client" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Type="GESTION_STOCKModel.commande" Role="commande" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Client">
+        <PropertyRef Name="id_client" />
+      </Principal>
+      <Dependent Role="commande">
+        <PropertyRef Name="id_client" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Details_commande_commande">
+    <End Type="GESTION_STOCKModel.commande" Role="commande" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Type="GESTION_STOCKModel.Details_commande" Role="Details_commande" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="commande">
+        <PropertyRef Name="id_commande" />
+      </Principal>
+      <Dependent Role="Details_commande">
+        <PropertyRef Name="id_commande" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__detail_st__id_pr__74AE54BC">
+    <End Type="GESTION_STOCKModel.produit" Role="produit" Multiplicity="1" />
+    <End Type="GESTION_STOCKModel.detail_stock" Role="detail_stock" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="produit">
+        <PropertyRef Name="id_produit" />
+      </Principal>
+      <Dependent Role="detail_stock">
+        <PropertyRef Name="id_produit" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__detail_st__id_st__75A278F5">
+    <End Type="GESTION_STOCKModel.stock" Role="stock" Multiplicity="1" />
+    <End Type="GESTION_STOCKModel.detail_stock" Role="detail_stock" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="stock">
+        <PropertyRef Name="id_stock" />
+      </Principal>
+      <Dependent Role="detail_stock">
+        <PropertyRef Name="id_stock" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Details_commande_produit">
+    <End Type="GESTION_STOCKModel.produit" Role="produit" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Type="GESTION_STOCKModel.Details_commande" Role="Details_commande" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="produit">
+        <PropertyRef Name="id_produit" />
+      </Principal>
+      <Dependent Role="Details_commande">
+        <PropertyRef Name="id_produit" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__stock__id_fourni__73BA3083">
+    <End Type="GESTION_STOCKModel.fournisseur" Role="fournisseur" Multiplicity="1" />
+    <End Type="GESTION_STOCKModel.stock" Role="stock" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="fournisseur">
+        <PropertyRef Name="id_fournisseur" />
+      </Principal>
+      <Dependent Role="stock">
+        <PropertyRef Name="id_fournisseur" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+</Schema>

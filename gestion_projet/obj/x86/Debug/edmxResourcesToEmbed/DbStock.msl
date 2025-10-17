@@ -1,0 +1,110 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+  <EntityContainerMapping StorageEntityContainer="GESTION_STOCKModelStoreContainer" CdmEntityContainer="dbStockContext">
+    <EntitySetMapping Name="categories">
+      <EntityTypeMapping TypeName="GESTION_STOCKModel.categorie">
+        <MappingFragment StoreEntitySet="categorie">
+          <ScalarProperty Name="nom_categorie" ColumnName="nom_categorie" />
+          <ScalarProperty Name="id_categorie" ColumnName="id_categorie" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Clients">
+      <EntityTypeMapping TypeName="GESTION_STOCKModel.Client">
+        <MappingFragment StoreEntitySet="Client">
+          <ScalarProperty Name="pays_client" ColumnName="pays_client" />
+          <ScalarProperty Name="telephone_client" ColumnName="telephone_client" />
+          <ScalarProperty Name="adresse_client" ColumnName="adresse_client" />
+          <ScalarProperty Name="prenom_client" ColumnName="prenom_client" />
+          <ScalarProperty Name="nom_client" ColumnName="nom_client" />
+          <ScalarProperty Name="id_client" ColumnName="id_client" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="commandes">
+      <EntityTypeMapping TypeName="GESTION_STOCKModel.commande">
+        <MappingFragment StoreEntitySet="commande">
+          <ScalarProperty Name="total_ttc" ColumnName="total_ttc" />
+          <ScalarProperty Name="tva" ColumnName="tva" />
+          <ScalarProperty Name="total_ht" ColumnName="total_ht" />
+          <ScalarProperty Name="id_client" ColumnName="id_client" />
+          <ScalarProperty Name="date_commande" ColumnName="date_commande" />
+          <ScalarProperty Name="id_commande" ColumnName="id_commande" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="detail_stock">
+      <EntityTypeMapping TypeName="GESTION_STOCKModel.detail_stock">
+        <MappingFragment StoreEntitySet="detail_stock">
+          <ScalarProperty Name="total" ColumnName="total" />
+          <ScalarProperty Name="prix" ColumnName="prix" />
+          <ScalarProperty Name="quantite" ColumnName="quantite" />
+          <ScalarProperty Name="nom_produit" ColumnName="nom_produit" />
+          <ScalarProperty Name="id_produit" ColumnName="id_produit" />
+          <ScalarProperty Name="id_stock" ColumnName="id_stock" />
+          <ScalarProperty Name="id_detail_stock" ColumnName="id_detail_stock" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Details_commande">
+      <EntityTypeMapping TypeName="GESTION_STOCKModel.Details_commande">
+        <MappingFragment StoreEntitySet="Details_commande">
+          <ScalarProperty Name="total" ColumnName="total" />
+          <ScalarProperty Name="remise" ColumnName="remise" />
+          <ScalarProperty Name="prix" ColumnName="prix" />
+          <ScalarProperty Name="quantite" ColumnName="quantite" />
+          <ScalarProperty Name="nom_produit" ColumnName="nom_produit" />
+          <ScalarProperty Name="id_produit" ColumnName="id_produit" />
+          <ScalarProperty Name="id_commande" ColumnName="id_commande" />
+          <ScalarProperty Name="id_detail" ColumnName="id_detail" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="fournisseurs">
+      <EntityTypeMapping TypeName="GESTION_STOCKModel.fournisseur">
+        <MappingFragment StoreEntitySet="fournisseur">
+          <ScalarProperty Name="email" ColumnName="email" />
+          <ScalarProperty Name="adresse_fournisseur" ColumnName="adresse_fournisseur" />
+          <ScalarProperty Name="contact_fournisseur" ColumnName="contact_fournisseur" />
+          <ScalarProperty Name="nom_fournisseur" ColumnName="nom_fournisseur" />
+          <ScalarProperty Name="id_fournisseur" ColumnName="id_fournisseur" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="produits">
+      <EntityTypeMapping TypeName="GESTION_STOCKModel.produit">
+        <MappingFragment StoreEntitySet="produit">
+          <ScalarProperty Name="id_categorie" ColumnName="id_categorie" />
+          <ScalarProperty Name="alerte_produit" ColumnName="alerte_produit" />
+          <ScalarProperty Name="prix_produit" ColumnName="prix_produit" />
+          <ScalarProperty Name="quantite_produit" ColumnName="quantite_produit" />
+          <ScalarProperty Name="nom_produit" ColumnName="nom_produit" />
+          <ScalarProperty Name="id_produit" ColumnName="id_produit" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="stocks">
+      <EntityTypeMapping TypeName="GESTION_STOCKModel.stock">
+        <MappingFragment StoreEntitySet="stock">
+          <ScalarProperty Name="total_ttc" ColumnName="total_ttc" />
+          <ScalarProperty Name="tva" ColumnName="tva" />
+          <ScalarProperty Name="total_ht" ColumnName="total_ht" />
+          <ScalarProperty Name="date_stock" ColumnName="date_stock" />
+          <ScalarProperty Name="id_fournisseur" ColumnName="id_fournisseur" />
+          <ScalarProperty Name="id_stock" ColumnName="id_stock" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="utlisateurs">
+      <EntityTypeMapping TypeName="GESTION_STOCKModel.utlisateur">
+        <MappingFragment StoreEntitySet="utlisateur">
+          <ScalarProperty Name="type_utilisateur" ColumnName="type_utilisateur" />
+          <ScalarProperty Name="telephone_utilisateur" ColumnName="telephone_utilisateur" />
+          <ScalarProperty Name="adrres_utilisateur" ColumnName="adrres_utilisateur" />
+          <ScalarProperty Name="mot_de_passe" ColumnName="mot_de_passe" />
+          <ScalarProperty Name="nom_utilisateur" ColumnName="nom_utilisateur" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+  </EntityContainerMapping>
+</Mapping>

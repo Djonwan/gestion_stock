@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="dd96c202f5ad47e58476af3c5634a4bf" Name="Diagram1" ZoomLevel="49">
+        <EntityTypeShape EntityType="GESTION_STOCKModel.categorie" Width="1.5" PointX="0.75" PointY="5.25" />
+        <EntityTypeShape EntityType="GESTION_STOCKModel.Client" Width="1.5" PointX="0.75" PointY="8.875" />
+        <EntityTypeShape EntityType="GESTION_STOCKModel.commande" Width="1.5" PointX="3" PointY="8.75" />
+        <EntityTypeShape EntityType="GESTION_STOCKModel.detail_stock" Width="1.5" PointX="8.25" PointY="4.625" />
+        <EntityTypeShape EntityType="GESTION_STOCKModel.Details_commande" Width="1.5" PointX="5.25" PointY="4.5" />
+        <EntityTypeShape EntityType="GESTION_STOCKModel.fournisseur" Width="1.5" PointX="3.75" PointY="1" />
+        <EntityTypeShape EntityType="GESTION_STOCKModel.produit" Width="1.5" PointX="3" PointY="4.625" />
+        <EntityTypeShape EntityType="GESTION_STOCKModel.stock" Width="1.5" PointX="6" PointY="0.75" />
+        <EntityTypeShape EntityType="GESTION_STOCKModel.utlisateur" Width="1.5" PointX="5.75" PointY="8.375" />
+        <AssociationConnector Association="GESTION_STOCKModel.FK_produit_categorie" />
+        <AssociationConnector Association="GESTION_STOCKModel.FK_commande_Client" />
+        <AssociationConnector Association="GESTION_STOCKModel.FK_Details_commande_commande" />
+        <AssociationConnector Association="GESTION_STOCKModel.FK__detail_st__id_pr__74AE54BC" />
+        <AssociationConnector Association="GESTION_STOCKModel.FK__detail_st__id_st__75A278F5" />
+        <AssociationConnector Association="GESTION_STOCKModel.FK_Details_commande_produit" />
+        <AssociationConnector Association="GESTION_STOCKModel.FK__stock__id_fourni__73BA3083" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

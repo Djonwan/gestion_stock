@@ -1,0 +1,230 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="GESTION_STOCKModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+  <EntityType Name="categorie">
+    <Key>
+      <PropertyRef Name="id_categorie" />
+    </Key>
+    <Property Name="id_categorie" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="nom_categorie" Type="nvarchar" MaxLength="250" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Client">
+    <Key>
+      <PropertyRef Name="id_client" />
+    </Key>
+    <Property Name="id_client" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="nom_client" Type="nvarchar" MaxLength="250" Nullable="false" />
+    <Property Name="prenom_client" Type="nvarchar" MaxLength="250" Nullable="false" />
+    <Property Name="adresse_client" Type="nvarchar" MaxLength="250" Nullable="false" />
+    <Property Name="telephone_client" Type="nvarchar" MaxLength="250" Nullable="false" />
+    <Property Name="pays_client" Type="nvarchar" MaxLength="250" Nullable="false" />
+  </EntityType>
+  <EntityType Name="commande">
+    <Key>
+      <PropertyRef Name="id_commande" />
+    </Key>
+    <Property Name="id_commande" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="date_commande" Type="datetime" Nullable="false" />
+    <Property Name="id_client" Type="int" Nullable="false" />
+    <Property Name="total_ht" Type="nvarchar" MaxLength="250" />
+    <Property Name="tva" Type="nvarchar" MaxLength="20" />
+    <Property Name="total_ttc" Type="nvarchar" MaxLength="250" />
+  </EntityType>
+  <EntityType Name="detail_stock">
+    <Key>
+      <PropertyRef Name="id_detail_stock" />
+    </Key>
+    <Property Name="id_detail_stock" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="id_stock" Type="int" Nullable="false" />
+    <Property Name="id_produit" Type="int" Nullable="false" />
+    <Property Name="nom_produit" Type="nvarchar" MaxLength="250" Nullable="false" />
+    <Property Name="quantite" Type="float" Nullable="false" />
+    <Property Name="prix" Type="nvarchar" MaxLength="250" Nullable="false" />
+    <Property Name="total" Type="nvarchar" MaxLength="250" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Details_commande">
+    <Key>
+      <PropertyRef Name="id_detail" />
+    </Key>
+    <Property Name="id_detail" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="id_commande" Type="int" Nullable="false" />
+    <Property Name="id_produit" Type="int" Nullable="false" />
+    <Property Name="nom_produit" Type="nvarchar" MaxLength="250" Nullable="false" />
+    <Property Name="quantite" Type="int" Nullable="false" />
+    <Property Name="prix" Type="nvarchar" MaxLength="250" Nullable="false" />
+    <Property Name="remise" Type="nvarchar" MaxLength="250" Nullable="false" />
+    <Property Name="total" Type="nvarchar" MaxLength="250" Nullable="false" />
+  </EntityType>
+  <EntityType Name="fournisseur">
+    <Key>
+      <PropertyRef Name="id_fournisseur" />
+    </Key>
+    <Property Name="id_fournisseur" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="nom_fournisseur" Type="nvarchar" MaxLength="250" Nullable="false" />
+    <Property Name="contact_fournisseur" Type="nvarchar" MaxLength="250" Nullable="false" />
+    <Property Name="adresse_fournisseur" Type="nvarchar" MaxLength="250" Nullable="false" />
+    <Property Name="email" Type="varchar" MaxLength="250" />
+  </EntityType>
+  <EntityType Name="produit">
+    <Key>
+      <PropertyRef Name="id_produit" />
+    </Key>
+    <Property Name="id_produit" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="nom_produit" Type="nvarchar" MaxLength="250" Nullable="false" />
+    <Property Name="quantite_produit" Type="int" Nullable="false" />
+    <Property Name="prix_produit" Type="nvarchar" MaxLength="250" Nullable="false" />
+    <Property Name="alerte_produit" Type="int" Nullable="false" />
+    <Property Name="id_categorie" Type="int" Nullable="false" />
+  </EntityType>
+  <EntityType Name="stock">
+    <Key>
+      <PropertyRef Name="id_stock" />
+    </Key>
+    <Property Name="id_stock" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="id_fournisseur" Type="int" Nullable="false" />
+    <Property Name="date_stock" Type="datetime" Nullable="false" />
+    <Property Name="total_ht" Type="nvarchar" MaxLength="250" Nullable="false" />
+    <Property Name="tva" Type="nvarchar" MaxLength="250" Nullable="false" />
+    <Property Name="total_ttc" Type="nvarchar" MaxLength="250" Nullable="false" />
+  </EntityType>
+  <EntityType Name="utlisateur">
+    <Key>
+      <PropertyRef Name="nom_utilisateur" />
+    </Key>
+    <Property Name="nom_utilisateur" Type="nvarchar" MaxLength="250" Nullable="false" />
+    <Property Name="mot_de_passe" Type="nvarchar" MaxLength="250" Nullable="false" />
+    <Property Name="adrres_utilisateur" Type="nvarchar" MaxLength="200" />
+    <Property Name="telephone_utilisateur" Type="nvarchar" MaxLength="200" />
+    <Property Name="type_utilisateur" Type="nvarchar" MaxLength="200" />
+  </EntityType>
+  <Association Name="FK__detail_st__id_pr__74AE54BC">
+    <End Role="produit" Type="Self.produit" Multiplicity="1" />
+    <End Role="detail_stock" Type="Self.detail_stock" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="produit">
+        <PropertyRef Name="id_produit" />
+      </Principal>
+      <Dependent Role="detail_stock">
+        <PropertyRef Name="id_produit" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__detail_st__id_st__75A278F5">
+    <End Role="stock" Type="Self.stock" Multiplicity="1" />
+    <End Role="detail_stock" Type="Self.detail_stock" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="stock">
+        <PropertyRef Name="id_stock" />
+      </Principal>
+      <Dependent Role="detail_stock">
+        <PropertyRef Name="id_stock" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__stock__id_fourni__73BA3083">
+    <End Role="fournisseur" Type="Self.fournisseur" Multiplicity="1" />
+    <End Role="stock" Type="Self.stock" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="fournisseur">
+        <PropertyRef Name="id_fournisseur" />
+      </Principal>
+      <Dependent Role="stock">
+        <PropertyRef Name="id_fournisseur" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_commande_Client">
+    <End Role="Client" Type="Self.Client" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="commande" Type="Self.commande" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Client">
+        <PropertyRef Name="id_client" />
+      </Principal>
+      <Dependent Role="commande">
+        <PropertyRef Name="id_client" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Details_commande_commande">
+    <End Role="commande" Type="Self.commande" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="Details_commande" Type="Self.Details_commande" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="commande">
+        <PropertyRef Name="id_commande" />
+      </Principal>
+      <Dependent Role="Details_commande">
+        <PropertyRef Name="id_commande" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Details_commande_produit">
+    <End Role="produit" Type="Self.produit" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="Details_commande" Type="Self.Details_commande" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="produit">
+        <PropertyRef Name="id_produit" />
+      </Principal>
+      <Dependent Role="Details_commande">
+        <PropertyRef Name="id_produit" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_produit_categorie">
+    <End Role="categorie" Type="Self.categorie" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="produit" Type="Self.produit" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="categorie">
+        <PropertyRef Name="id_categorie" />
+      </Principal>
+      <Dependent Role="produit">
+        <PropertyRef Name="id_categorie" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="GESTION_STOCKModelStoreContainer">
+    <EntitySet Name="categorie" EntityType="Self.categorie" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Client" EntityType="Self.Client" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="commande" EntityType="Self.commande" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="detail_stock" EntityType="Self.detail_stock" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Details_commande" EntityType="Self.Details_commande" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="fournisseur" EntityType="Self.fournisseur" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="produit" EntityType="Self.produit" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="stock" EntityType="Self.stock" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="utlisateur" EntityType="Self.utlisateur" Schema="dbo" store:Type="Tables" />
+    <AssociationSet Name="FK__detail_st__id_pr__74AE54BC" Association="Self.FK__detail_st__id_pr__74AE54BC">
+      <End Role="produit" EntitySet="produit" />
+      <End Role="detail_stock" EntitySet="detail_stock" />
+    </AssociationSet>
+    <AssociationSet Name="FK__detail_st__id_st__75A278F5" Association="Self.FK__detail_st__id_st__75A278F5">
+      <End Role="stock" EntitySet="stock" />
+      <End Role="detail_stock" EntitySet="detail_stock" />
+    </AssociationSet>
+    <AssociationSet Name="FK__stock__id_fourni__73BA3083" Association="Self.FK__stock__id_fourni__73BA3083">
+      <End Role="fournisseur" EntitySet="fournisseur" />
+      <End Role="stock" EntitySet="stock" />
+    </AssociationSet>
+    <AssociationSet Name="FK_commande_Client" Association="Self.FK_commande_Client">
+      <End Role="Client" EntitySet="Client" />
+      <End Role="commande" EntitySet="commande" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Details_commande_commande" Association="Self.FK_Details_commande_commande">
+      <End Role="commande" EntitySet="commande" />
+      <End Role="Details_commande" EntitySet="Details_commande" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Details_commande_produit" Association="Self.FK_Details_commande_produit">
+      <End Role="produit" EntitySet="produit" />
+      <End Role="Details_commande" EntitySet="Details_commande" />
+    </AssociationSet>
+    <AssociationSet Name="FK_produit_categorie" Association="Self.FK_produit_categorie">
+      <End Role="categorie" EntitySet="categorie" />
+      <End Role="produit" EntitySet="produit" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>
